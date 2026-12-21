@@ -21,11 +21,10 @@ The Data Ingestion API is a RESTful API that allows you to manage product and pr
 
 ## Base URL
 
-Send all Data Ingestion API requests to the following base URL:
+Send all Data Ingestion API requests for production environments to the base URL:
 
-```text
-https://na1-sandbox.api.commerce.adobe.com/{{tenantId}}
-```
+- Production environments: `https://na1.api.commerce.adobe.com/{{tenantId}}`
+- Sandbox environments: `https://na1-sandbox.api.commerce.adobe.com/{{tenantId}}`
 
 The URL structure is:
 
