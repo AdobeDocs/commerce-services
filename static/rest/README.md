@@ -4,7 +4,7 @@ The Data Ingestion API Reference is embedded in the [Data Ingestion API referenc
 
   - **Schema path**—The `src` variable provides the path to the schema file used to generate the API reference. The schema, `data-ingestion-schema-v1.yaml` is maintained by engineering in this documentation repository. If the schema is moved, update the path value.
 
-  - **Redocly options**—Configuration options that control the functionality of the generated API reference. For details, see [RedoclyAPIBlock](https://github.com/adobe/aio-theme?tab=readme-ov-file#redoclyapiblock).
+  - **Redocly options**—Configuration options that control the functionality of the generated API reference. For details, see [RedoclyAPIBlock](https://developer-stage.adobe.com/dev-docs-reference/blocks/#redocly-api-block).
 
 **NOTE:** If you generate the schema locally, configuration options are provided in the `.redocly.yaml` file. For details, see *[Configure Redoc](https://redocly.com/docs/redoc/config)* in the Redoc documentation.
 

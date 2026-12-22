@@ -25,9 +25,9 @@ Set the following in a `.env` file in the project root:
 |---|---|
 | `TENANT_ID` | Your Adobe Commerce tenant ID |
 | `API_HOST` | GraphQL API hostname (e.g. `na1-sandbox.api.commerce.adobe.com`) |
-| `CATALOG_VIEW_ID` | Catalog view ID sent as the `AC-View-Id` header during introspection |
+| `CATALOG_VIEW_ID` | Optional catalog view ID sent as the `AC-View-Id` header during introspection; can be blank |
 
-All three are required to fetch the live schema.
+`TENANT_ID` and `API_HOST` are required to fetch the live schema. If `CATALOG_VIEW_ID` is unset or blank, the `AC-View-Id` header is sent with an empty value.
 
 ## How it works
 

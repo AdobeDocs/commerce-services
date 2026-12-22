@@ -53,5 +53,8 @@
   },
   "engines": {
     "node": "^24.11.0"
+  },
+  "devDependencies": {
+    "spectaql": "^1.4.2"
   }
 }
