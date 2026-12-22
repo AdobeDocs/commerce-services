@@ -103,6 +103,7 @@ info:
 
   description: |
     The Merchandising GraphQL API enables developers to build rich, dynamic storefront experiences by providing efficient
-    access to catalog data from Adobe Commerce Optimizer.
+    access to catalog data from the following project types: Adobe Commerce Optimizer, Adobe Commerce as a Cloud Service,
+    and Adobe Commerce on cloud or on-premises that use the Adobe Commerce Optimizer Connector.
   title: Merchandising GraphQL API Reference
   x-htmlTitle: Merchandising GraphQL API Reference
