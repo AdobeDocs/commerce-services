@@ -1,4 +1,31 @@
 {
+  "SCALAR": {
+    "Int": {
+      "documentation": {
+        "example": 123
+      }
+    },
+    "Float": {
+      "documentation": {
+        "example": 123.45
+      }
+    },
+    "String": {
+      "documentation": {
+        "example": "abc123"
+      }
+    },
+    "Boolean": {
+      "documentation": {
+        "example": true
+      }
+    },
+    "ID": {
+      "documentation": {
+        "example": "4"
+      }
+    }
+  },
   "OBJECT": {
     "Query": {
       "fields": {
