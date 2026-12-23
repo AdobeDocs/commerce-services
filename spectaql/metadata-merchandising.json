@@ -1,4 +1,31 @@
 {
+  "SCALAR": {
+    "Int": {
+      "documentation": {
+        "example": 123
+      }
+    },
+    "Float": {
+      "documentation": {
+        "example": 123.45
+      }
+    },
+    "String": {
+      "documentation": {
+        "example": "abc123"
+      }
+    },
+    "Boolean": {
+      "documentation": {
+        "example": true
+      }
+    },
+    "ID": {
+      "documentation": {
+        "example": "4"
+      }
+    }
+  },
   "OBJECT": {
     "Query": {
       "fields": {
@@ -83,6 +110,11 @@
           }
         },
         "customerGroup": {
+          "documentation": {
+            "undocumented": true
+          }
+        },
+        "customerOauthAuthorizations": {
           "documentation": {
             "undocumented": true
           }
@@ -212,6 +244,11 @@
             "undocumented": true
           }
         },
+        "payByLinkCart": {
+          "documentation": {
+            "undocumented": true
+          }
+        },
         "payByLinkOrder": {
           "documentation": {
             "undocumented": true
@@ -219,10 +256,15 @@
         },
         "productSearch": {
           "documentation": {
-            "description": "Runs a search or browse request against an Adobe Commerce Optimizer catalog view based on a query phrase, filters, and sort options. It applies Product Discovery configuration (merchandising rules, intelligent ranking, and facets) and returns matching products, facet buckets with counts, and pagination metadata for use by headless storefronts (AEM, Edge Delivery Services, custom SPAs)."
+            "description": "Runs a search or browse request against an Adobe Commerce catalog view based on a query phrase, filters, and sort options. It applies Product Discovery configuration (merchandising rules, intelligent ranking, and facets) and returns matching products, facet buckets with counts, and pagination metadata for use by headless storefronts (AEM, Edge Delivery Services, custom SPAs)."
           }
         },
         "pickupLocations": {
+          "documentation": {
+            "undocumented": true
+          }
+        },
+        "publicRequisitionList": {
           "documentation": {
             "undocumented": true
           }
@@ -257,7 +299,17 @@
             "description": "Retrieves refined product search results by applying additional filters, sorting, or facets to an existing product result set, enabling incremental narrowing of product lists without running a completely new product query."
           }
         },
+        "reviews": {
+          "documentation": {
+            "undocumented": true
+          }
+        },
         "sharedRequisitionList": {
+          "documentation": {
+            "undocumented": true
+          }
+        },
+        "stockAvailability": {
           "documentation": {
             "undocumented": true
           }
@@ -1010,6 +1062,11 @@
       }
     },
     "CustomerPaymentTokens": {
+      "documentation": {
+        "undocumented": true
+      }
+    },
+    "CustomerProductAlertStockSubscriptions": {
       "documentation": {
         "undocumented": true
       }
@@ -1779,6 +1836,11 @@
         "undocumented": true
       }
     },
+    "PayByLinkCartOutput": {
+      "documentation": {
+        "undocumented": true
+      }
+    },
     "PayByLinkOrder": {
       "documentation": {
         "undocumented": true
@@ -1895,6 +1957,11 @@
       }
     },
     "ProductPrice": {
+      "documentation": {
+        "undocumented": true
+      }
+    },
+    "ProductReviewRatingsMetadata": {
       "documentation": {
         "undocumented": true
       }
@@ -2376,6 +2443,16 @@
       }
     },
     "SimpleWishlistItem": {
+      "documentation": {
+        "undocumented": true
+      }
+    },
+    "SourceAvailability": {
+      "documentation": {
+        "undocumented": true
+      }
+    },
+    "SkuSourceAvailability": {
       "documentation": {
         "undocumented": true
       }

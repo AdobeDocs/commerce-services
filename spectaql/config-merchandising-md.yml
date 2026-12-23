@@ -102,7 +102,8 @@ info:
   x-hidePoweredBy: true
 
   description: |
-    The Merchandising GraphQL API enables developers to build rich, dynamic storefront experiences by providing efficient
-    access to catalog data from Adobe Commerce Optimizer.
+    The Catalog Services for composable catalog data model (CCDM) GraphQL API enables developers to build rich, dynamic storefront experiences by providing efficient
+    access to catalog data from the following project types: Adobe Commerce Optimizer, Adobe Commerce as a Cloud Service,
+    and Adobe Commerce on cloud or on-premises integrated with Adobe Commerce Optimizer Connector.
   title: Merchandising GraphQL API Reference
   x-htmlTitle: Merchandising GraphQL API Reference

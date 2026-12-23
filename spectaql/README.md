@@ -27,7 +27,7 @@ Set the following in a `.env` file in the project root:
 | `API_HOST` | GraphQL API hostname (e.g. `na1-sandbox.api.commerce.adobe.com`) |
 | `CATALOG_VIEW_ID` | Catalog view ID sent as the `AC-View-Id` header during introspection |
 
-All three are required to fetch the live schema.
+All three variables are required to fetch the live schema and must have nonblank values.
 
 ## How it works
 
