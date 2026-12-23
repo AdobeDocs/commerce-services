@@ -1,5 +1,6 @@
-The Merchandising GraphQL API enables developers to build rich, dynamic storefront experiences by providing efficient
-access to catalog data from Adobe Commerce Optimizer.
+The Catalog Services for composable catalog data model (CCDM) GraphQL API enables developers to build rich, dynamic storefront experiences by providing efficient
+access to catalog data from the following project types: Adobe Commerce Optimizer, Adobe Commerce as a Cloud Service,
+and Adobe Commerce on cloud or on-premises integrated with Adobe Commerce Optimizer Connector.
 
 ## API endpoint
 
@@ -71,7 +72,7 @@ query attributeMetadata {
 
 ### categoryTree
 
-Retrieves category tree nodes, optionally filtered by family, slugs and limited by depth. Available only for Commerce deployments using Adobe Commerce Optimizer or Adobe Commerce Optimizer Connector.
+Retrieves category tree nodes, optionally filtered by family, slugs and limited by depth. Available for Commerce deployments using Adobe Commerce Optimizer or Adobe Commerce as a Cloud Service.
 
 **Response:** [`[CategoryTreeView]`](#categorytreeview)
 
@@ -122,7 +123,7 @@ query categoryTree(
 ```json
 {
   "family": "abc123",
-  "slugs": ["xyz789"],
+  "slugs": ["abc123"],
   "depth": 123
 }
 ```
@@ -134,15 +135,15 @@ query categoryTree(
   "data": {
     "categoryTree": [
       {
-        "slug": "xyz789",
+        "slug": "abc123",
         "name": "abc123",
         "attributes": [CategoryViewAttribute],
         "description": "abc123",
         "metaTags": CategoryMetaTags,
         "images": [CategoryImage],
-        "level": 987,
-        "parentSlug": "xyz789",
-        "childrenSlugs": ["xyz789"]
+        "level": 123,
+        "parentSlug": "abc123",
+        "childrenSlugs": ["abc123"]
       }
     ]
   }
@@ -153,7 +154,7 @@ query categoryTree(
 
 ### navigation
 
-Retrieves the navigation tree for a given product family. Available only for Commerce deployments using Adobe Commerce Optimizer or Adobe Commerce Optimizer Connector.
+Retrieves the navigation tree for a given product family. Available only for Commerce deployments using Adobe Commerce Optimizer.
 
 **Response:** [`[CategoryNavigationView]`](#categorynavigationview)
 
@@ -205,56 +206,12 @@ query navigation(
   "data": {
     "navigation": [
       {
-        "slug": "xyz789",
+        "slug": "abc123",
         "name": "abc123",
         "attributes": [CategoryViewAttribute],
         "children": [CategoryNavigationView]
       }
     ]
-  }
-}
-```
-
-<HorizontalLine />
-
-### payByLinkCart
-
-Resolve a Pay By Link token to the masked id of the guest cart to resume checkout against.
-
-**Response:** [`PayByLinkCartOutput`](#paybylinkcartoutput)
-
-#### Arguments
-
-| Name | Description |
-|------|-------------|
-| `token` - [`String!`](#string) | The Pay By Link token from the emailed link. |
-
-#### Example
-
-##### Query
-
-```graphql
-query payByLinkCart($token: String!) {
-  payByLinkCart(token: $token) {
-    masked_cart_id
-  }
-}
-```
-
-##### Variables
-
-```json
-{"token": "abc123"}
-```
-
-##### Response
-
-```json
-{
-  "data": {
-    "payByLinkCart": {
-      "masked_cart_id": "abc123"
-    }
   }
 }
 ```
@@ -340,8 +297,8 @@ query productSearch(
       "facets": [Aggregation],
       "items": [ProductSearchItem],
       "page_info": SearchResultPageInfo,
-      "related_terms": ["xyz789"],
-      "suggestions": ["xyz789"],
+      "related_terms": ["abc123"],
+      "suggestions": ["abc123"],
       "total_count": 123,
       "warnings": [ProductSearchWarning]
     }
@@ -437,7 +394,7 @@ query products($skus: [String]) {
         "inStock": true,
         "lowStock": true,
         "attributes": [ProductViewAttribute],
-        "description": "xyz789",
+        "description": "abc123",
         "id": "4",
         "images": [ProductViewImage],
         "videos": [ProductViewVideo],
@@ -447,12 +404,12 @@ query products($skus: [String]) {
         "metaKeyword": "abc123",
         "metaTitle": "abc123",
         "name": "abc123",
-        "shortDescription": "xyz789",
+        "shortDescription": "abc123",
         "inputOptions": [ProductViewInputOption],
-        "sku": "xyz789",
+        "sku": "abc123",
         "externalId": "abc123",
         "externalIds": [ExternalId],
-        "url": "xyz789",
+        "url": "abc123",
         "urlKey": "abc123",
         "links": [ProductViewLink],
         "categories": [CategoryProductView],
@@ -515,7 +472,7 @@ query recommendationsByUnitIds(
 ```json
 {
   "unitIds": ["abc123"],
-  "currentSku": "xyz789",
+  "currentSku": "abc123",
   "currentProduct": CurrentProductInput,
   "userPurchaseHistory": [PurchaseHistory],
   "userViewHistory": [ViewHistory],
@@ -546,7 +503,7 @@ query recommendationsByUnitIds(
 
 | Name | Description |
 |------|-------------|
-| `selector` - [`UnitSelector!`](#unitselector) | Context of preconfigured units |
+| `selector` - [`UnitSelector!`](#unitselector) | Selector of preconfigured units |
 | `currentSku` - [`String`](#string) | SKU of the product currently being viewed on PDP |
 | `currentProduct` - [`CurrentProductInput`](#currentproductinput) | Current product context from PDP (SKU, price, category, etc.) |
 | `userPurchaseHistory` - [`[PurchaseHistory]`](#purchasehistory) | User purchase history with timestamp |
@@ -587,11 +544,11 @@ query recommendationsByUnits(
 ```json
 {
   "selector": UnitSelector,
-  "currentSku": "xyz789",
+  "currentSku": "abc123",
   "currentProduct": CurrentProductInput,
   "userPurchaseHistory": [PurchaseHistory],
   "userViewHistory": [ViewHistory],
-  "cartSkus": ["xyz789"]
+  "cartSkus": ["abc123"]
 }
 ```
 
@@ -690,8 +647,8 @@ query refineProduct(
 
 ```json
 {
-  "optionIds": ["xyz789"],
-  "sku": "xyz789"
+  "optionIds": ["abc123"],
+  "sku": "abc123"
 }
 ```
 
@@ -701,9 +658,9 @@ query refineProduct(
 {
   "data": {
     "refineProduct": {
-      "addToCartAllowed": false,
+      "addToCartAllowed": true,
       "inStock": true,
-      "lowStock": false,
+      "lowStock": true,
       "attributes": [ProductViewAttribute],
       "description": "abc123",
       "id": "4",
@@ -711,21 +668,21 @@ query refineProduct(
       "videos": [ProductViewVideo],
       "gallery": [ProductViewImage],
       "lastModifiedAt": "2007-12-03T10:15:30Z",
-      "metaDescription": "xyz789",
+      "metaDescription": "abc123",
       "metaKeyword": "abc123",
-      "metaTitle": "xyz789",
+      "metaTitle": "abc123",
       "name": "abc123",
-      "shortDescription": "xyz789",
+      "shortDescription": "abc123",
       "inputOptions": [ProductViewInputOption],
       "sku": "abc123",
-      "externalId": "xyz789",
+      "externalId": "abc123",
       "externalIds": [ExternalId],
-      "url": "xyz789",
-      "urlKey": "xyz789",
+      "url": "abc123",
+      "urlKey": "abc123",
       "links": [ProductViewLink],
       "categories": [CategoryProductView],
       "queryType": "abc123",
-      "visibility": "xyz789"
+      "visibility": "abc123"
     }
   }
 }
@@ -735,7 +692,7 @@ query refineProduct(
 
 ### searchCategory
 
-Search for categories by name with optional filtering and pagination. Results are returned in alphabetical order by category name. Available only for Commerce deployments using Adobe Commerce Optimizer or Adobe Commerce Optimizer Connector.
+Search for categories by name with optional filtering and pagination. Results are returned in alphabetical order by category name. Available only for Commerce deployments using Adobe Commerce Optimizer.
 
 **Response:** [`SearchCategoryResultPage`](#searchcategoryresultpage)
 
@@ -845,10 +802,10 @@ query variants(
 
 ```json
 {
-  "sku": "xyz789",
+  "sku": "abc123",
   "optionIds": ["abc123"],
   "pageSize": 123,
-  "cursor": "xyz789"
+  "cursor": "abc123"
 }
 ```
 
@@ -884,9 +841,9 @@ A bucket that contains information for each filterable option
 
 ```json
 {
-  "attribute": "xyz789",
+  "attribute": "abc123",
   "buckets": [Bucket],
-  "title": "xyz789",
+  "title": "abc123",
   "type": "INTELLIGENT"
 }
 ```
@@ -930,7 +887,7 @@ The rule that was applied to this product
 ```json
 {
   "action_type": "BOOST",
-  "rule_id": "xyz789",
+  "rule_id": "abc123",
   "rule_name": "abc123"
 }
 ```
@@ -1014,7 +971,7 @@ An interface for bucket contents
 #### Example
 
 ```json
-{"title": "xyz789"}
+{"title": "abc123"}
 ```
 
 <HorizontalLine />
@@ -1062,7 +1019,7 @@ New category bucket for federation
 #### Example
 
 ```json
-{"id": 4}
+{"id": "4"}
 ```
 
 <HorizontalLine />
@@ -1085,9 +1042,9 @@ Represents an image associated with a category.
 ```json
 {
   "url": "abc123",
-  "label": "xyz789",
-  "roles": ["xyz789"],
-  "customRoles": ["xyz789"]
+  "label": "abc123",
+  "roles": ["abc123"],
+  "customRoles": ["abc123"]
 }
 ```
 
@@ -1109,9 +1066,9 @@ SEO metadata tags for the category.
 
 ```json
 {
-  "title": "xyz789",
+  "title": "abc123",
   "description": "abc123",
-  "keywords": ["xyz789"]
+  "keywords": ["abc123"]
 }
 ```
 
@@ -1163,7 +1120,7 @@ Represents category information associated with a product, including hierarchica
 {
   "name": "abc123",
   "slug": "abc123",
-  "level": 987,
+  "level": 123,
   "parents": [CategoryProductView],
   "attributes": [CategoryViewAttribute]
 }
@@ -1185,7 +1142,7 @@ The input used for sorting the categories based on an attribute, including the d
 #### Example
 
 ```json
-{"attribute": "xyz789", "direction": "ASC"}
+{"attribute": "abc123", "direction": "ASC"}
 ```
 
 <HorizontalLine />
@@ -1213,12 +1170,12 @@ Represents a category within a hierarchical tree structure, including parent and
 ```json
 {
   "slug": "abc123",
-  "name": "xyz789",
+  "name": "abc123",
   "attributes": [CategoryViewAttribute],
   "description": "abc123",
   "metaTags": CategoryMetaTags,
   "images": [CategoryImage],
-  "level": 987,
+  "level": 123,
   "parentSlug": "abc123",
   "childrenSlugs": ["abc123"]
 }
@@ -1256,17 +1213,17 @@ Represents a category. Contains information about a category, including the cate
   "availableSortBy": ["abc123"],
   "children": ["abc123"],
   "defaultSortBy": "abc123",
-  "id": 4,
-  "level": 987,
-  "name": "xyz789",
-  "parentId": "xyz789",
-  "position": 987,
+  "id": "4",
+  "level": 123,
+  "name": "abc123",
+  "parentId": "abc123",
+  "position": 123,
   "path": "abc123",
   "roles": ["abc123"],
   "urlKey": "abc123",
-  "urlPath": "xyz789",
+  "urlPath": "abc123",
   "count": 123,
-  "title": "xyz789"
+  "title": "abc123"
 }
 ```
 
@@ -1289,7 +1246,7 @@ A container for customer-defined attributes that are displayed the storefront.
 
 ```json
 {
-  "name": "xyz789",
+  "name": "abc123",
   "label": "abc123",
   "dataType": "abc123",
   "value": {}
@@ -1326,15 +1283,15 @@ Base interface defining essential category fields shared across all category vie
 
 ```json
 {
-  "availableSortBy": ["xyz789"],
-  "defaultSortBy": "xyz789",
-  "id": 4,
+  "availableSortBy": ["abc123"],
+  "defaultSortBy": "abc123",
+  "id": "4",
   "level": 123,
-  "name": "xyz789",
-  "path": "xyz789",
-  "roles": ["xyz789"],
-  "urlKey": "xyz789",
-  "urlPath": "xyz789"
+  "name": "abc123",
+  "path": "abc123",
+  "roles": ["abc123"],
+  "urlKey": "abc123",
+  "urlPath": "abc123"
 }
 ```
 
@@ -1365,7 +1322,7 @@ Base interface defining essential category fields shared across all category vie
 ```json
 {
   "slug": "abc123",
-  "name": "xyz789",
+  "name": "abc123",
   "attributes": [CategoryViewAttribute]
 }
 ```
@@ -1404,7 +1361,7 @@ Represents all product types, except simple products. Complex product prices are
 | `url` - [`String`](#string) | Canonical URL of the product. *(Deprecated: This field is deprecated and will be removed.)* |
 | `urlKey` - [`String`](#string) | The URL key of the product. |
 | `links` - [`[ProductViewLink]`](#productviewlink) | A list of product links. Links are used to navigate from one product to another. |
-| `categories` - [`[CategoryProductView!]`](#categoryproductview) | A list of categories that include the product. Available only for Commerce deployments using Adobe Commerce Optimizer or Adobe Commerce Optimizer Connector. |
+| `categories` - [`[CategoryProductView!]`](#categoryproductview) | A list of categories in which the product is present. Available only for Commerce deployments using Adobe Commerce Optimizer. |
 | `queryType` - [`String`](#string) | Indicates if the product was retrieved from the primary or the backup query |
 | `visibility` - [`String`](#string) | Visibility setting of the product |
 
@@ -1412,7 +1369,7 @@ Represents all product types, except simple products. Complex product prices are
 
 ```json
 {
-  "addToCartAllowed": false,
+  "addToCartAllowed": true,
   "inStock": true,
   "lowStock": true,
   "attributes": [ProductViewAttribute],
@@ -1425,20 +1382,20 @@ Represents all product types, except simple products. Complex product prices are
   "metaDescription": "abc123",
   "metaKeyword": "abc123",
   "metaTitle": "abc123",
-  "name": "xyz789",
+  "name": "abc123",
   "inputOptions": [ProductViewInputOption],
   "options": [ProductViewOption],
   "priceRange": ProductViewPriceRange,
   "shortDescription": "abc123",
-  "sku": "xyz789",
+  "sku": "abc123",
   "externalId": "abc123",
   "externalIds": [ExternalId],
-  "url": "xyz789",
+  "url": "abc123",
   "urlKey": "abc123",
   "links": [ProductViewLink],
   "categories": [CategoryProductView],
   "queryType": "abc123",
-  "visibility": "xyz789"
+  "visibility": "abc123"
 }
 ```
 
@@ -1458,7 +1415,7 @@ Attributes of the product currently being viewed on PDP
 #### Example
 
 ```json
-{"sku": "xyz789", "price": 987.65}
+{"sku": "abc123", "price": 123.45}
 ```
 
 <HorizontalLine />
@@ -1491,7 +1448,7 @@ Represents an external identifier with its origin system
 ```json
 {
   "id": "abc123",
-  "origin": "xyz789"
+  "origin": "abc123"
 }
 ```
 
@@ -1514,10 +1471,10 @@ Contains product attributes that can be used for filtering in a `productSearch` 
 
 ```json
 {
-  "attribute": "xyz789",
-  "frontendInput": "xyz789",
-  "label": "xyz789",
-  "numeric": false
+  "attribute": "abc123",
+  "frontendInput": "abc123",
+  "label": "abc123",
+  "numeric": true
 }
 ```
 
@@ -1530,7 +1487,7 @@ The `Float` scalar type represents signed double-precision fractional values as 
 #### Example
 
 ```json
-987.65
+123.45
 ```
 
 <HorizontalLine />
@@ -1551,7 +1508,7 @@ An object that provides highlighted text for matched words
 
 ```json
 {
-  "attribute": "xyz789",
+  "attribute": "abc123",
   "matched_words": ["abc123"],
   "value": "abc123"
 }
@@ -1566,7 +1523,7 @@ The `ID` scalar type represents a unique identifier, often used to refetch an ob
 #### Example
 
 ```json
-4
+"4"
 ```
 
 <HorizontalLine />
@@ -1578,7 +1535,7 @@ The `Int` scalar type represents non-fractional signed whole numeric values. Int
 #### Example
 
 ```json
-987
+123
 ```
 
 <HorizontalLine />
@@ -1610,25 +1567,7 @@ Provides pagination information for navigating through paginated result sets.
 #### Example
 
 ```json
-{"currentPage": 987, "pageSize": 987, "totalPages": 123}
-```
-
-<HorizontalLine />
-
-### PayByLinkCartOutput
-
-Result of payByLinkCart.
-
-#### Fields
-
-| Field Name | Description |
-|------------|-------------|
-| `masked_cart_id` - [`String!`](#string) | Masked id of the guest cart to resume the standard checkout against. |
-
-#### Example
-
-```json
-{"masked_cart_id": "abc123"}
+{"currentPage": 123, "pageSize": 123, "totalPages": 123}
 ```
 
 <HorizontalLine />
@@ -1723,7 +1662,7 @@ Contains the output of a `productSearch` query
   "page_info": SearchResultPageInfo,
   "related_terms": ["abc123"],
   "suggestions": ["abc123"],
-  "total_count": 987,
+  "total_count": 123,
   "warnings": [ProductSearchWarning]
 }
 ```
@@ -1744,7 +1683,7 @@ The product attribute to sort on
 #### Example
 
 ```json
-{"attribute": "xyz789", "direction": "ASC"}
+{"attribute": "abc123", "direction": "ASC"}
 ```
 
 <HorizontalLine />
@@ -1801,7 +1740,7 @@ Defines the product fields available to the SimpleProductView and ComplexProduct
 | `url` - [`String`](#string) | Canonical URL of the product. *(Deprecated: This field is deprecated and will be removed.)* |
 | `urlKey` - [`String`](#string) | The URL key of the product. This is a unique identifier for the product that is used to create the product&#x27;s URL. |
 | `links` - [`[ProductViewLink]`](#productviewlink) | A list of product links. For example, related, up-sell, and cross-sell links. |
-| `categories` - [`[CategoryProductView!]`](#categoryproductview) | A list of categories in which the product is present. |
+| `categories` - [`[CategoryProductView!]`](#categoryproductview) | A list of categories in which the product is present. Available only for Commerce deployments using Adobe Commerce Optimizer. |
 | `queryType` - [`String`](#string) | Indicates if the product was retrieved from the primary or the backup query |
 | `visibility` - [`String`](#string) | Visibility setting of the product |
 
@@ -1816,9 +1755,9 @@ Defines the product fields available to the SimpleProductView and ComplexProduct
 
 ```json
 {
-  "addToCartAllowed": false,
+  "addToCartAllowed": true,
   "inStock": true,
-  "lowStock": false,
+  "lowStock": true,
   "attributes": [ProductViewAttribute],
   "description": "abc123",
   "id": "4",
@@ -1829,18 +1768,18 @@ Defines the product fields available to the SimpleProductView and ComplexProduct
   "metaDescription": "abc123",
   "metaKeyword": "abc123",
   "metaTitle": "abc123",
-  "name": "xyz789",
+  "name": "abc123",
   "shortDescription": "abc123",
   "inputOptions": [ProductViewInputOption],
   "sku": "abc123",
-  "externalId": "xyz789",
+  "externalId": "abc123",
   "externalIds": [ExternalId],
-  "url": "xyz789",
-  "urlKey": "xyz789",
+  "url": "abc123",
+  "urlKey": "abc123",
   "links": [ProductViewLink],
   "categories": [CategoryProductView],
-  "queryType": "xyz789",
-  "visibility": "xyz789"
+  "queryType": "abc123",
+  "visibility": "abc123"
 }
 ```
 
@@ -1854,6 +1793,7 @@ A container for customer-defined attributes that are displayed the storefront.
 
 | Field Name | Description |
 |------------|-------------|
+| `dataType` - [`String`](#string) | Data type of the attribute. |
 | `label` - [`String`](#string) | Label of the attribute. |
 | `name` - [`String!`](#string) | Name of an attribute code. For example, &#x60;color&#x60;, &#x60;size&#x60; or &#x60;material&#x60; |
 | `roles` - [`[String]`](#string) | Roles designated for an attribute on the storefront. For example, &#x60;show_on_plp&#x60;, &#x60;show_in_pdp&#x60; or &#x60;show_in_search&#x60; |
@@ -1863,9 +1803,10 @@ A container for customer-defined attributes that are displayed the storefront.
 
 ```json
 {
-  "label": "xyz789",
-  "name": "xyz789",
-  "roles": ["xyz789"],
+  "dataType": "abc123",
+  "label": "abc123",
+  "name": "abc123",
+  "roles": ["abc123"],
   "value": {}
 }
 ```
@@ -2075,9 +2016,9 @@ Contains details about a product image.
 
 ```json
 {
-  "label": "xyz789",
+  "label": "abc123",
   "roles": ["abc123"],
-  "url": "xyz789"
+  "url": "abc123"
 }
 ```
 
@@ -2110,8 +2051,8 @@ Product options provide a way to configure products by making selections of part
   "title": "abc123",
   "required": true,
   "type": "abc123",
-  "markupAmount": 987.65,
-  "suffix": "xyz789",
+  "markupAmount": 123.45,
+  "suffix": "abc123",
   "sortOrder": 123,
   "range": ProductViewInputOptionRange,
   "imageSize": ProductViewInputOptionImageSize,
@@ -2135,7 +2076,7 @@ Dimensions of the image associated with the input option.
 #### Example
 
 ```json
-{"width": 987, "height": 123}
+{"width": 123, "height": 123}
 ```
 
 <HorizontalLine />
@@ -2154,7 +2095,7 @@ Lists the value range associated with a `ProductViewInputOption`. For example, i
 #### Example
 
 ```json
-{"from": 987.65, "to": 987.65}
+{"from": 123.45, "to": 123.45}
 ```
 
 <HorizontalLine />
@@ -2175,7 +2116,7 @@ The product link type. Contains details about product links for related products
 ```json
 {
   "product": ProductView,
-  "linkTypes": ["xyz789"]
+  "linkTypes": ["abc123"]
 }
 ```
 
@@ -2214,7 +2155,7 @@ Defines a monetary value, including a numeric value and a currency code.
 #### Example
 
 ```json
-{"currency": "AED", "value": 987.65}
+{"currency": "AED", "value": 123.45}
 ```
 
 <HorizontalLine />
@@ -2238,7 +2179,7 @@ Product options provide a way to configure products by making selections of part
 ```json
 {
   "id": "4",
-  "multi": false,
+  "multi": true,
   "required": true,
   "title": "abc123",
   "values": [ProductViewOptionValue]
@@ -2272,8 +2213,8 @@ Defines the product fields available to the ProductViewOptionValueProduct and Pr
 ```json
 {
   "id": "4",
-  "title": "xyz789",
-  "inStock": false
+  "title": "abc123",
+  "inStock": true
 }
 ```
 
@@ -2295,9 +2236,9 @@ An implementation of ProductViewOptionValue for configuration values.
 
 ```json
 {
-  "id": 4,
+  "id": "4",
   "title": "abc123",
-  "inStock": false
+  "inStock": true
 }
 ```
 
@@ -2324,10 +2265,10 @@ An implementation of ProductViewOptionValue that adds details about a simple pro
 ```json
 {
   "id": "4",
-  "isDefault": false,
+  "isDefault": true,
   "product": SimpleProductView,
   "quantity": 123.45,
-  "canEditQuantity": false,
+  "canEditQuantity": true,
   "title": "abc123",
   "inStock": true
 }
@@ -2356,7 +2297,7 @@ An implementation of ProductViewOptionValueSwatch for swatches.
   "id": "4",
   "title": "abc123",
   "type": "TEXT",
-  "value": "xyz789",
+  "value": "abc123",
   "inStock": true
 }
 ```
@@ -2441,7 +2382,7 @@ Minimum quantity (inclusive) required to activate this tier price. For example, 
 #### Example
 
 ```json
-{"in": [987.65]}
+{"in": [123.45]}
 ```
 
 <HorizontalLine />
@@ -2551,7 +2492,7 @@ Contains details about a product video. For example, a video of the product bein
   "preview": ProductViewImage,
   "url": "abc123",
   "description": "abc123",
-  "title": "xyz789"
+  "title": "abc123"
 }
 ```
 
@@ -2616,10 +2557,10 @@ For use on numeric product fields
 
 ```json
 {
-  "count": 987,
+  "count": 123,
   "from": 123.45,
   "title": "abc123",
-  "to": 987.65
+  "to": 123.45
 }
 ```
 
@@ -2648,8 +2589,8 @@ Recommendation Unit containing product and other details
 
 ```json
 {
-  "displayOrder": 987,
-  "pageType": "xyz789",
+  "displayOrder": 123,
+  "pageType": "abc123",
   "productsView": [ProductView],
   "storefrontLabel": "abc123",
   "totalProducts": 123,
@@ -2657,7 +2598,7 @@ Recommendation Unit containing product and other details
   "unitId": "abc123",
   "unitName": "abc123",
   "label": "abc123",
-  "userError": "xyz789"
+  "userError": "abc123"
 }
 ```
 
@@ -2677,7 +2618,7 @@ Recommendations response
 #### Example
 
 ```json
-{"results": [RecommendationUnit], "totalResults": 987}
+{"results": [RecommendationUnit], "totalResults": 123}
 ```
 
 <HorizontalLine />
@@ -2700,7 +2641,7 @@ For use on string and other scalar product fields
 {
   "count": 123,
   "id": "4",
-  "title": "xyz789"
+  "title": "abc123"
 }
 ```
 
@@ -2723,7 +2664,7 @@ Represents a paginated result set of category search results.
 ```json
 {
   "items": [CategoryTreeView],
-  "totalCount": 987,
+  "totalCount": 123,
   "pageInfo": PageInfo
 }
 ```
@@ -2749,10 +2690,10 @@ A product attribute to filter on
 
 ```json
 {
-  "attribute": "xyz789",
-  "contains": "xyz789",
+  "attribute": "abc123",
+  "contains": "abc123",
   "eq": "abc123",
-  "in": ["xyz789"],
+  "in": ["abc123"],
   "range": SearchRangeInput,
   "startsWith": "abc123"
 }
@@ -2774,7 +2715,7 @@ A range of numeric values for use in a search
 #### Example
 
 ```json
-{"from": 987.65, "to": 123.45}
+{"from": 123.45, "to": 123.45}
 ```
 
 <HorizontalLine />
@@ -2794,7 +2735,7 @@ Provides navigation for the query response.
 #### Example
 
 ```json
-{"current_page": 987, "page_size": 987, "total_pages": 123}
+{"current_page": 123, "page_size": 123, "total_pages": 123}
 ```
 
 <HorizontalLine />
@@ -2830,7 +2771,7 @@ Represents a single-SKU product without selectable variants. Because there are n
 | `url` - [`String`](#string) | Canonical URL of the product. For example, &#x60;https://example.com/product-1&#x60; or &#x60;https://example.com/product-2&#x60;. *(Deprecated: This field is deprecated and will be removed.)* |
 | `urlKey` - [`String`](#string) | The URL key of the product. For example, &#x60;product-1&#x60;, &#x60;product-2&#x60; or &#x60;product-3&#x60;. |
 | `links` - [`[ProductViewLink]`](#productviewlink) | A list of product links. For example, a related product, an up-sell product or a cross-sell product. |
-| `categories` - [`[CategoryProductView!]`](#categoryproductview) | A list of categories in which the product is present. Categories are used to group products by category. |
+| `categories` - [`[CategoryProductView!]`](#categoryproductview) | A list of categories in which the product is present. Available only for Commerce deployments using Adobe Commerce Optimizer. |
 | `queryType` - [`String`](#string) | Indicates if the product was retrieved from the primary or the backup query |
 | `visibility` - [`String`](#string) | Visibility setting of the product |
 
@@ -2842,20 +2783,20 @@ Represents a single-SKU product without selectable variants. Because there are n
   "inStock": true,
   "lowStock": true,
   "attributes": [ProductViewAttribute],
-  "description": "xyz789",
-  "id": 4,
+  "description": "abc123",
+  "id": "4",
   "images": [ProductViewImage],
   "videos": [ProductViewVideo],
   "gallery": [ProductViewImage],
   "inputOptions": [ProductViewInputOption],
   "lastModifiedAt": "2007-12-03T10:15:30Z",
   "metaDescription": "abc123",
-  "metaKeyword": "xyz789",
-  "metaTitle": "xyz789",
+  "metaKeyword": "abc123",
+  "metaTitle": "abc123",
   "name": "abc123",
   "price": ProductViewPrice,
   "shortDescription": "abc123",
-  "sku": "xyz789",
+  "sku": "abc123",
   "externalId": "abc123",
   "externalIds": [ExternalId],
   "url": "abc123",
@@ -2863,7 +2804,7 @@ Represents a single-SKU product without selectable variants. Because there are n
   "links": [ProductViewLink],
   "categories": [CategoryProductView],
   "queryType": "abc123",
-  "visibility": "xyz789"
+  "visibility": "abc123"
 }
 ```
 
@@ -2927,7 +2868,7 @@ Contains product attributes that be used for sorting in a `productSearch` query
   "attribute": "abc123",
   "frontendInput": "abc123",
   "label": "abc123",
-  "numeric": false
+  "numeric": true
 }
 ```
 
@@ -2951,7 +2892,7 @@ For retrieving statistics across multiple buckets
 {
   "max": 123.45,
   "min": 123.45,
-  "title": "xyz789"
+  "title": "abc123"
 }
 ```
 
@@ -2964,7 +2905,7 @@ The `String` scalar type represents textual data, represented as UTF-8 character
 #### Example
 
 ```json
-"xyz789"
+"abc123"
 ```
 
 <HorizontalLine />
@@ -3005,8 +2946,8 @@ Provide either rec unit ids or labels to retrieve rec units
 
 ```json
 {
-  "unitIds": ["xyz789"],
-  "labels": ["xyz789"]
+  "unitIds": ["abc123"],
+  "labels": ["abc123"]
 }
 ```
 
@@ -3028,7 +2969,7 @@ User view history
 ```json
 {
   "date": "2007-12-03T10:15:30Z",
-  "sku": "xyz789"
+  "sku": "abc123"
 }
 ```
 
