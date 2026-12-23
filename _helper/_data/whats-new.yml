@@ -2,8 +2,21 @@
 title: What's new
 description: This section contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Fri Dec 4 15:08:33 2026
+updated: Wed Dec 23 16:52:57 2026
 entries:
+- description: Updated the [Merchandising GraphQL API reference](https://developer.adobe.com/commerce/services/reference/graphql/)
+    with clarified project availability, product attribute data types, and catalog-focused
+    query documentation.
+  versions: ''
+  type: technical
+  date: '2026-12-23'
+  link: https://github.com/AdobeDocs/commerce-services/pull/381
+  merge_commit: e43dc8f6040388099ec00842214f9e617a3f2769
+  contributor: devops-devdocs
+  labels:
+  - internal
+  - technical
+  - devops
 - description: The Product Metadata `visibleIn` field in the [ingestion schema](https://developer.adobe.com/commerce/services/reference/rest/#tag/ProductMetadata)
     now supports the `MISC` role. Use this role to keep an attribute available for
     backend and integration use, without making it visible on product detail pages
