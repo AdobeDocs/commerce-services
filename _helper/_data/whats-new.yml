@@ -2,11 +2,15 @@
 title: What's new
 description: This section contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Wed Dec 23 16:52:57 2026
+updated: Fri Dec 25 15:08:33 2026
 entries:
-- description: Updated the [Merchandising GraphQL API reference](https://developer.adobe.com/commerce/services/reference/graphql/)
-    with clarified project availability, product attribute data types, and catalog-focused
-    query documentation.
+- description: 'Updated the [Merchandising GraphQL API reference](https://developer.adobe.com/commerce/services/reference/graphql/):<br/>-
+    Clarified the API description to clarify that catalog data can be retrieved from
+    the following Commerce deployment types:   Commerce as a Cloud Service with CCDM,
+    Commerce Optimizer,  and Commerce on cloud or on-premises<br/>- Updated the schema
+    to include the new `dataType` (`String`) field on the `ProductView` attribute
+    type that allows storefront consumers to identify an attributes stored data type
+    and choose how to parse and format its value.'
   versions: ''
   type: technical
   date: '2026-12-23'
